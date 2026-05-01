@@ -12,3 +12,5 @@ router.register("books", BookViewSet)
 urlpatterns = [
     path("", include(router.urls))
 ]
+
+app_name = "books"
