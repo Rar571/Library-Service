@@ -69,7 +69,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'Library-Service.wsgi.application'
+WSGI_APPLICATION = 'library-service.wsgi.application'
 
 
 # Database
