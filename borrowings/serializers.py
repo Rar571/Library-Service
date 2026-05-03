@@ -5,6 +5,10 @@ from borrowings.models import Borrowing
 
 
 class BorrowingSerializer(serializers.ModelSerializer):
+    book = serializers.SlugRelatedField(
+        slug_field="title"
+    )
+
     class Meta:
         model = Borrowing
         fields = ("id", "borrow_date", "expected_return_date",
