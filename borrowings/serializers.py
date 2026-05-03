@@ -1,11 +1,14 @@
 from rest_framework import serializers
 
+from books.models import Book
 from books.serializers import BookSerializer
 from borrowings.models import Borrowing
 
 
 class BorrowingSerializer(serializers.ModelSerializer):
     book = serializers.SlugRelatedField(
+        queryset=Book.objects.all(),
+        read_only=False,
         slug_field="title"
     )
 
