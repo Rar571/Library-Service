@@ -18,4 +18,7 @@ class BorrowingViewSet(viewsets.ModelViewSet):
         return BorrowingSerializer
 
     def perform_create(self, serializer):
+        book = serializer.validated_data["book"]
+        book.inventory -= 1
+        book.save()
         serializer.save(user=self.request.user)
