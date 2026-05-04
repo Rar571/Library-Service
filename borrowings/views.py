@@ -1,7 +1,7 @@
 from rest_framework import viewsets
 
 from borrowings.models import Borrowing
-from borrowings.serializers import BorrowingSerializer, DetailBorrowingSerializer
+from borrowings.serializers import BorrowingSerializer, DetailBorrowingSerializer, CreateBorrowingSerializer
 
 
 class BorrowingViewSet(viewsets.ModelViewSet):
@@ -13,4 +13,9 @@ class BorrowingViewSet(viewsets.ModelViewSet):
             return BorrowingSerializer
         elif self.action == "retrieve":
             return DetailBorrowingSerializer
+        elif self.action == "create":
+            return CreateBorrowingSerializer
         return BorrowingSerializer
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
