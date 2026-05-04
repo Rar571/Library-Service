@@ -41,3 +41,4 @@ class CreateBorrowingSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         if attrs["book"].inventory == 0:
             raise serializers.ValidationError("Book's inventory cannot be 0")
+        return attrs
