@@ -28,4 +28,10 @@ class BorrowingViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         if self.request.user.is_staff:
             return Borrowing.objects.all()
-        return Borrowing.objects.filter(user=self.request.user)
+        queryset = Borrowing.objects.filter(user=self.request.user)
+        is_active = self.request.query_params.get("is_active")
+        if is_active:
+            return queryset.filter(
+                actual_return_date__isnull=True,
+            )
+        return queryset
