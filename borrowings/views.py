@@ -22,3 +22,6 @@ class BorrowingViewSet(viewsets.ModelViewSet):
         book.inventory -= 1
         book.save()
         serializer.save(user=self.request.user)
+
+    def get_queryset(self):
+        return Borrowing.objects.filter(user=self.request.user)
