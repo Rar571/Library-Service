@@ -82,10 +82,12 @@ class BorrowingViewSet(viewsets.ModelViewSet):
             return Borrowing.objects.all()
         queryset = Borrowing.objects.filter(user=self.request.user)
         is_active = self.request.query_params.get("is_active")
-        if is_active:
+        if is_active and is_active.lower() == "true":
             return queryset.filter(
                 actual_return_date__isnull=True,
             )
+        if is_active and is_active.lower() == "false":
+            return queryset.filter(actual_return_date__isnull=False)
         return queryset
 
     @action(

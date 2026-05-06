@@ -7,6 +7,7 @@ router = routers.DefaultRouter()
 
 router.register("", BorrowingViewSet)
 
+app_name = "borrowings"
 
 urlpatterns = [
     path("", include(router.urls))
