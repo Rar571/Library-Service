@@ -71,11 +71,11 @@ class AdminBookTests(TestCase):
             "daily_fee":98.00
         }
         res = self.client.post(BOOKS_URL, payload)
-        book = Book.objects.get(id=res.data["id"])
+        created_book = Book.objects.get(id=res.data["id"])
         self.assertEqual(res.status_code, status.HTTP_201_CREATED)
 
         for key in payload:
-            self.assertEqual(payload[key], getattr(book, key))
+            self.assertEqual(payload[key], getattr(created_book, key))
 
     def test_update_book(self):
         book = sample_book()
